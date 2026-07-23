@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "freeflight",
+  "version": "${version}",
+  "name": "FreeFlight",
+  "description": "Allows you to fly with Elytra without using firework rockets",
+  "authors": [],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/freeflight/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "io.github.MomoNyako.freeflight.fabric.FreeflightFabric"
+    ],
+    "client": [
+      "io.github.MomoNyako.freeflight.fabric.client.FreeflightFabricClient"
+    ],
+    "fabric-datagen": [
+      "io.github.MomoNyako.freeflight.fabric.client.FreeflightDataGenerator"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "fabric-api": "*",
+    "minecraft": "~26.1"
+  }
+}

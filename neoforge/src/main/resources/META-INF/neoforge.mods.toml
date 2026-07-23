@@ -1,0 +1,19 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+
+[[mods]]
+modId = "freeflight"
+version = "${version}"
+displayName = "FreeFlight"
+authors = ""
+description = '''
+Allows you to fly with Elytra without using firework rockets
+'''
+
+[[dependencies.freeflight]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.1.2-beta,)"
+ordering = "NONE"
+side = "BOTH"
