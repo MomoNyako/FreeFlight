@@ -1,1 +1,2 @@
-# FreeFlight-
+# FreeFlight
+一个简单的模组，让你能够不用烟花火箭直接飞行
