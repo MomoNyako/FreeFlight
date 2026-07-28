@@ -1,9 +1,28 @@
 neoForge {
     version = rootProject.neoforge_version
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+        }
+    }
+
+    mods {
+        "freeflight" {
+            sourceSet sourceSets.main
+        }
+    }
 }
 
 dependencies {
     implementation project(path: ":common")
+}
+
+jar {
+    from(project(":common").sourceSets.main.output)
 }
 
 processResources {

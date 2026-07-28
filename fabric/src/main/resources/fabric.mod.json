@@ -20,6 +20,9 @@
       "io.github.MomoNyako.freeflight.fabric.client.FreeflightDataGenerator"
     ]
   },
+  "mixins": [
+    "freeflight.mixins.json"
+  ],
   "depends": {
     "fabricloader": ">=0.19.3",
     "fabric-api": "*",

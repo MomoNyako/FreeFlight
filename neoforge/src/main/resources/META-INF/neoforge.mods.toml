@@ -11,6 +11,9 @@ description = '''
 Allows you to fly with Elytra without using firework rockets
 '''
 
+[[mixins]]
+config = "freeflight.mixins.json"
+
 [[dependencies.freeflight]]
 modId = "neoforge"
 type = "required"
