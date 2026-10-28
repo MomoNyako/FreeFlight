@@ -20,6 +20,7 @@ public abstract class LivingEntityMixin {
         if (self != Minecraft.getInstance().player) return;
         if (!self.isFallFlying()) return;
         if (self.zza <= 0) return;
+        if (self.isInWater()) return;
 
         double pitch = self.getXRot();
         if (pitch > 30.0) return;
