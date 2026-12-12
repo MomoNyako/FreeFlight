@@ -1,4 +1,4 @@
-package io.github.MomoNyako.freeflight.fabric.client;
+package io.github.momonyako.freeflight.fabric.client;
 
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;

@@ -11,13 +11,13 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "io.github.MomoNyako.freeflight.fabric.FreeflightFabric"
+      "io.github.momonyako.freeflight.fabric.FreeFlightFabric"
     ],
     "client": [
-      "io.github.MomoNyako.freeflight.fabric.client.FreeflightFabricClient"
+      "io.github.momonyako.freeflight.fabric.client.FreeflightFabricClient"
     ],
     "fabric-datagen": [
-      "io.github.MomoNyako.freeflight.fabric.client.FreeflightDataGenerator"
+      "io.github.momonyako.freeflight.fabric.client.FreeflightDataGenerator"
     ]
   },
   "mixins": [

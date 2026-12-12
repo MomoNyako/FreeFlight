@@ -1,10 +1,10 @@
-package io.github.MomoNyako.freeflight.neoforge.client;
+package io.github.momonyako.freeflight.neoforge.client;
 
-import io.github.MomoNyako.freeflight.Freeflight;
+import io.github.momonyako.freeflight.FreeFlight;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.common.Mod;
 
-@Mod(value = Freeflight.MOD_ID, dist = Dist.CLIENT)
+@Mod(value = FreeFlight.MOD_ID, dist = Dist.CLIENT)
 public final class FreeflightNeoForgeClient {
     public FreeflightNeoForgeClient() {
     }

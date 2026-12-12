@@ -1,6 +1,6 @@
-package io.github.MomoNyako.freeflight;
+package io.github.momonyako.freeflight;
 
-public final class Freeflight {
+public final class FreeFlight {
     public static final String MOD_ID = "freeflight";
 
     public static void init() {

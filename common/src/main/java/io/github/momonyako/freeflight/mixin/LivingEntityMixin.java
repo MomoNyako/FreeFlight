@@ -1,4 +1,4 @@
-package io.github.MomoNyako.freeflight.mixin;
+package io.github.momonyako.freeflight.mixin;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.LivingEntity;

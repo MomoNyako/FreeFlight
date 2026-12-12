@@ -1,6 +1,6 @@
 {
     "required": true,
-    "package": "io.github.MomoNyako.freeflight.mixin",
+    "package": "io.github.momonyako.freeflight.mixin",
     "compatibilityLevel": "JAVA_21",
     "client": [
         "LivingEntityMixin"
