@@ -1,41 +1,9 @@
 plugins {
-    id "net.fabricmc.fabric-loom" version "1.16-SNAPSHOT" apply false
-    id "net.neoforged.moddev" version "2.0.141" apply false
-    id "maven-publish"
+    id 'base'
 }
 
-subprojects {
-    if (it.name == "fabric" || it.name == "common") {
-        apply plugin: "net.fabricmc.fabric-loom"
-    }
-    if (it.name == "neoforge") {
-        apply plugin: "net.neoforged.moddev"
-    }
-
-    repositories {
-        maven { url "https://maven.neoforged.net/releases/" }
-    }
-}
-
-allprojects {
-    apply plugin: 'java'
-
-    version = rootProject.mod_version
-
-    base {
-        archivesName = rootProject.archives_base_name
-    }
-
-    group = rootProject.maven_group
-
-    java {
-        toolchain {
-            languageVersion = JavaLanguageVersion.of(25)
-        }
-    }
-
-    tasks.withType(JavaCompile).configureEach {
-        options.encoding = "UTF-8"
-        options.release = 25
+['assemble', 'check', 'build'].each { lifecycle ->
+    tasks.named(lifecycle) {
+        dependsOn gradle.ext.freeflightTargets.keySet().collect { "${it}:${lifecycle}" }
     }
 }

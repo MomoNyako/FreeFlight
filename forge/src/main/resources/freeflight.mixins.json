@@ -1,0 +1,12 @@
+{
+    "required": true,
+    "package": "io.github.momonyako.freeflight.mixin",
+    "compatibilityLevel": "JAVA_17",
+    "refmap": "freeflight.refmap.json",
+    "client": [
+        "LivingEntityMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}

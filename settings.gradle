@@ -1,14 +1,47 @@
-pluginManagement {
-    repositories {
-        maven { url "https://maven.fabricmc.net/" }
-        maven { url "https://maven.neoforged.net/releases/" }
-        maven { url "https://files.minecraftforge.net/maven/" }
-        gradlePluginPortal()
-    }
-}
-
 rootProject.name = 'FreeFlight'
 
-include 'common'
-include 'fabric'
-include 'neoforge'
+def matrix = new Properties()
+file('gradle/versions.properties').withReader('UTF-8') { matrix.load(it) }
+def fabricLoader = matrix.remove('fabricLoader')
+if (!(fabricLoader ==~ /\d+\.\d+\.\d+/)) {
+    throw new GradleException('缺少或无效的 fabricLoader')
+}
+
+def versions = [:]
+matrix.each { key, value ->
+    def match = key =~ /^mc\.(1\.20(?:\.[1-6])?)\.(java|fabricApi|forge|mcRange)$/
+    if (!match.matches() || value.isBlank()) {
+        throw new GradleException("无效的版本配置：${key}=${value}")
+    }
+    versions.computeIfAbsent(match.group(1)) { [:] }[match.group(2)] = value
+}
+
+def targets = [:]
+versions.each { mc, row ->
+    def patch = mc == '1.20' ? 0 : mc.tokenize('.').last().toInteger()
+    def upper = patch == 6 ? '1.21' : "1.20.${patch + 1}"
+    if (row.java != (patch >= 5 ? '21' : '17') || row.mcRange != "[${mc},${upper})") {
+        throw new GradleException("${mc} 的 java 或 mcRange 缺失或无效")
+    }
+    if (!(row.fabricApi ==~ /\d+\.\d+\.\d+\+\Q${mc}\E/) ||
+            (row.forge != null && !(row.forge ==~ /\d+\.\d+\.\d+/))) {
+        throw new GradleException("${mc} 的加载器依赖缺失或无效")
+    }
+
+    [fabric: row.fabricApi, forge: row.forge].each { loader, dependency ->
+        if (dependency == null) return
+        def path = ":versions-${mc}-${loader}".toString()
+        def dir = file("versions/${mc}/${loader}")
+        if (!new File(dir, 'build.gradle').isFile()) {
+            throw new GradleException("${path} 缺少构建脚本")
+        }
+        include path
+        project(path).projectDir = dir
+        targets[path] = (row + [mc: mc, loader: loader, java: row.java.toInteger(),
+                                fabricLoader: fabricLoader]).asImmutable()
+    }
+}
+if (versions.size() != 7 || targets.size() != 13 || targets.containsKey(':versions-1.20.5-forge')) {
+    throw new GradleException('版本矩阵必须包含 7 个 Fabric 和 6 个 Forge 目标，1.20.5 仅支持 Fabric')
+}
+gradle.ext.freeflightTargets = targets.asImmutable()

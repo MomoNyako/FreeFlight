@@ -1,0 +1,23 @@
+plugins {
+    id 'freeflight.base'
+    id 'net.fabricmc.fabric-loom-remap'
+}
+
+def spec = project.ext.freeflightTarget
+if (spec.loader != 'fabric') {
+    throw new GradleException("${project.path} 不能应用 Fabric 约定")
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${spec.mc}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${spec.fabricLoader}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${spec.fabricApi}"
+}
+
+def metadata = [version: project.version, minecraft_version: spec.mc,
+                loader_requirement: ">=${spec.fabricLoader}".toString()]
+tasks.named('processResources') {
+    inputs.properties(metadata)
+    filesMatching('fabric.mod.json') { expand(metadata) }
+}

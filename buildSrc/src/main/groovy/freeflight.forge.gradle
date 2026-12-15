@@ -1,0 +1,77 @@
+plugins {
+    id 'freeflight.base'
+    id 'net.minecraftforge.gradle'
+    id 'net.minecraftforge.renamer'
+}
+
+def spec = project.ext.freeflightTarget
+if (spec.loader != 'forge') {
+    throw new GradleException("${project.path} 不能应用 Forge 约定")
+}
+
+minecraft {
+    mappings channel: 'official', version: spec.mc
+
+    runs {
+        register('client') {
+            workingDir = layout.projectDirectory.dir('run/client')
+            // 开发环境直接加载源码，不经过正式包的 Mixin 清单。
+            args '-mixin.config=freeflight.mixins.json'
+        }
+        register('server') {
+            workingDir = layout.projectDirectory.dir('run/server')
+            args '--nogui'
+        }
+    }
+}
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${spec.mc}-${spec.forge}")
+    annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'
+}
+
+def forgeRange = "[${spec.forge.tokenize('.').first()},)".toString()
+def metadata = [version: project.version, loader_version_range: forgeRange,
+                forge_version_range: forgeRange, minecraft_version_range: spec.mcRange]
+// 各 Minecraft 版本的资源包/数据包格式版本（取自对应版本 version.json 的 pack_version）。
+def packFormats = [
+        '1.20'  : [resource: 15, data: 15],
+        '1.20.1': [resource: 15, data: 15],
+        '1.20.2': [resource: 18, data: 18],
+        '1.20.3': [resource: 22, data: 26],
+        '1.20.4': [resource: 22, data: 26],
+        '1.20.6': [resource: 32, data: 41],
+]
+def packFormat = packFormats[spec.mc]
+if (packFormat == null) {
+    throw new GradleException("未配置 ${spec.mc} 的 pack_format")
+}
+def packMetadata = [pack_format: packFormat.resource,
+                    pack_min: Math.min(packFormat.resource, packFormat.data),
+                    pack_max: Math.max(packFormat.resource, packFormat.data)]
+tasks.named('processResources') {
+    inputs.properties(metadata)
+    inputs.properties(packMetadata)
+    filesMatching('META-INF/mods.toml') { expand(metadata) }
+    filesMatching('pack.mcmeta') { expand(packMetadata) }
+}
+
+// Forge 通过清单加载 Mixin，正式包由重混淆任务生成。
+jar {
+    manifest { attributes(['MixinConfigs': 'freeflight.mixins.json']) }
+    archiveClassifier = 'unobfuscated'
+}
+renamer.mappings.from minecraft.dependency.toSrgFile
+renamer.enableMixinRefmaps {
+    config 'freeflight.mixins.json'
+    refMap = 'freeflight.refmap.json'
+}
+renamer.classes(jar) {
+    archiveClassifier = ''
+    mappings renamer.mixin.generatedMappings
+}
