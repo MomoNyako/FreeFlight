@@ -19,7 +19,9 @@ neoForge {
 }
 
 dependencies {
-    implementation project(path: ":common")
+    implementation(project(path: ":common")) {
+        transitive = false
+    }
 }
 
 jar {
