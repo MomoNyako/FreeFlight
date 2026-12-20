@@ -1,22 +1,33 @@
+def minecraftVersion = rootProject.providers.gradleProperty("minecraft_version").get()
+def loaderVersion = rootProject.providers.gradleProperty("fabric_loader_version").get()
+def apiVersion = rootProject.providers.gradleProperty("fabric_api_version").get()
+def launchVersion = rootProject.providers.gradleProperty("freeflight.launchVersion").orNull
+
 loom {
     runs {
         client {
             client()
-            configName = "Fabric Client"
+            configName = launchVersion == null ? "Fabric Client" : "Fabric Client ${launchVersion}"
+            if (launchVersion != null) {
+                runDir "run/${launchVersion}"
+            }
         }
         server {
             server()
-            configName = "Fabric Server"
+            configName = launchVersion == null ? "Fabric Server" : "Fabric Server ${launchVersion}"
+            if (launchVersion != null) {
+                runDir "run/${launchVersion}"
+            }
         }
     }
 }
 
 dependencies {
-    minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
+    minecraft "com.mojang:minecraft:${minecraftVersion}"
     mappings loom.officialMojangMappings()
 
-    modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version"
+    modImplementation "net.fabricmc:fabric-loader:${loaderVersion}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${apiVersion}"
 
     implementation project(path: ":common", configuration: "namedElements")
 }

@@ -1,12 +1,21 @@
+def neoforgeVersion = rootProject.providers.gradleProperty("neoforge_version").get()
+def launchVersion = rootProject.providers.gradleProperty("freeflight.launchVersion").orNull
+
 neoForge {
-    version = rootProject.neoforge_version
+    version = neoforgeVersion
 
     runs {
         client {
             client()
+            if (launchVersion != null) {
+                gameDirectory = file("run/${launchVersion}")
+            }
         }
         server {
             server()
+            if (launchVersion != null) {
+                gameDirectory = file("run/${launchVersion}")
+            }
         }
     }
 

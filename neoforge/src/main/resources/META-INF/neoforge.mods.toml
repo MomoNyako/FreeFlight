@@ -6,7 +6,7 @@ license = "MIT"
 modId = "freeflight"
 version = "${version}"
 displayName = "FreeFlight"
-authors = ""
+authors = "MomoNyako"
 description = '''
 Allows you to fly with Elytra without using firework rockets
 '''

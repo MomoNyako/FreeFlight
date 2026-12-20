@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
 
-    private static final double ACCELERATION = 0.1;   // 2 m/s²
+    private static final double ACCELERATION = 0.05;   // 1 m/s²
     private static final double MAX_SPEED = 1.675;     // 33.5 m/s 烟花火箭上限
 
     @Inject(method = "travel", at = @At("TAIL"))
