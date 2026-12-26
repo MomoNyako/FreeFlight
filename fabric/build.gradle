@@ -1,23 +1,15 @@
 def minecraftVersion = rootProject.providers.gradleProperty("minecraft_version").get()
 def loaderVersion = rootProject.providers.gradleProperty("fabric_loader_version").get()
 def apiVersion = rootProject.providers.gradleProperty("fabric_api_version").get()
-def launchVersion = rootProject.providers.gradleProperty("freeflight.launchVersion").orNull
-
 loom {
     runs {
         client {
             client()
-            configName = launchVersion == null ? "Fabric Client" : "Fabric Client ${launchVersion}"
-            if (launchVersion != null) {
-                runDir "run/${launchVersion}"
-            }
+            configName = "Fabric Client"
         }
         server {
             server()
-            configName = launchVersion == null ? "Fabric Server" : "Fabric Server ${launchVersion}"
-            if (launchVersion != null) {
-                runDir "run/${launchVersion}"
-            }
+            configName = "Fabric Server"
         }
     }
 }

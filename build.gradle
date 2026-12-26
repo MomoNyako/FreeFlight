@@ -17,16 +17,10 @@ subprojects {
     }
 }
 
-def launchVersion = providers.gradleProperty("freeflight.launchVersion").orNull
-
 allprojects {
     apply plugin: 'java'
 
     version = rootProject.mod_version
-
-    if (launchVersion != null) {
-        layout.buildDirectory.set(new File(rootDir, "build/launch/${launchVersion}/${project.name}"))
-    }
 
     base {
         archivesName = rootProject.archives_base_name
@@ -43,31 +37,5 @@ allprojects {
     tasks.withType(JavaCompile).configureEach {
         options.encoding = "UTF-8"
         options.release = 21
-    }
-}
-
-// 开发启动项。版本只影响本次启动所解析的 Minecraft/加载器依赖、构建目录和运行目录，
-// 不新增源码集或版本目录。发布产物仍由根项目默认的 1.21.1 基线构建。
-def clientLaunches = [
-    [task: "runFabricClient121", project: ":fabric", version: "1.21",
-     properties: [fabric_loader_version: "0.16.14", fabric_api_version: "0.102.0+1.21"]],
-    [task: "runFabricClient1211", project: ":fabric", version: "1.21.1",
-     properties: [fabric_loader_version: "0.16.14", fabric_api_version: "0.116.19+1.21.1"]],
-    [task: "runNeoForgeClient121", project: ":neoforge", version: "1.21",
-     properties: [neoforge_version: "21.0.167"]],
-    [task: "runNeoForgeClient1211", project: ":neoforge", version: "1.21.1",
-     properties: [neoforge_version: "21.1.268"]],
-]
-
-clientLaunches.each { launch ->
-    tasks.register(launch.task, GradleBuild) {
-        group = "freeflight runs"
-        description = "启动 Minecraft ${launch.version} 的 ${launch.project} 开发客户端"
-        dir = rootDir
-        tasks = ["${launch.project}:runClient".toString()]
-        startParameter.projectProperties = [
-            minecraft_version: launch.version,
-            "freeflight.launchVersion": launch.version,
-        ] + launch.properties
     }
 }
